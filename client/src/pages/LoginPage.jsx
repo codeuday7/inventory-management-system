@@ -173,7 +173,7 @@ export default function LoginPage({ onLoginSuccess }) {
               <span style={{ flex: 1, height: 1, background: 'var(--border-subtle)' }} />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div className="demo-btn-grid">
               <button
                 type="button"
                 disabled={isBusy}

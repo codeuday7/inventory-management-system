@@ -73,7 +73,7 @@ export default function VelocityChart({ velocity14d = [], topMovingProducts = []
           )}
         </div>
 
-        <svg viewBox={`0 0 ${width} ${height}`} width="100%" height="170">
+        <svg viewBox={`0 0 ${width} ${height}`} width="100%" style={{ height: 'auto', display: 'block', maxHeight: 190 }}>
           <defs>
             <linearGradient id="velInGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.28" />

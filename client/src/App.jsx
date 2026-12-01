@@ -11,6 +11,7 @@ import {
   Bell,
   HelpCircle,
   LogOut,
+  Menu,
   User as UserIcon,
   X,
 } from 'lucide-react';
@@ -45,6 +46,7 @@ export default function App() {
   const [stockInitialOp, setStockInitialOp] = useState('in');
   const [globalSearch, setGlobalSearch] = useState('');
   const [showPalette, setShowPalette] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const [toasts, setToasts] = useState([]);
   const searchInputRef = useRef(null);
@@ -124,11 +126,30 @@ export default function App() {
     <div className="app-shell">
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
 
+      {/* Mobile & Tablet Drawer Backdrop */}
+      {mobileNavOpen && (
+        <div
+          className="sidebar-backdrop"
+          onClick={() => setMobileNavOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Floating Frosted-Glass Left Sidebar */}
-      <aside className="sidebar">
+      <aside className={`sidebar ${mobileNavOpen ? 'open' : ''}`}>
         <div className="sidebar-brand">
-          <span className="brand-stx">STX</span>
-          <span className="brand-inv">Inventory</span>
+          <div>
+            <span className="brand-stx">STX</span>{' '}
+            <span className="brand-inv">Inventory</span>
+          </div>
+          <button
+            type="button"
+            className="icon-btn mobile-close-btn"
+            onClick={() => setMobileNavOpen(false)}
+            aria-label="Close navigation menu"
+          >
+            <X size={16} />
+          </button>
         </div>
 
         <nav className="sidebar-nav">
@@ -140,7 +161,10 @@ export default function App() {
                 key={item.key}
                 type="button"
                 className={`nav-item ${isActive ? 'active' : ''}`}
-                onClick={() => setPage(item.key)}
+                onClick={() => {
+                  setPage(item.key);
+                  setMobileNavOpen(false);
+                }}
               >
                 <span className="nav-item-left">
                   <Icon size={17} />
@@ -181,14 +205,26 @@ export default function App() {
         {/* Top Command Bar */}
         <header className="topbar">
           <div className="topbar-title-wrap">
+            <button
+              type="button"
+              className="icon-btn mobile-menu-btn"
+              onClick={() => setMobileNavOpen(true)}
+              aria-label="Open navigation menu"
+            >
+              <Menu size={17} />
+            </button>
             <h1 className="topbar-title">{activeItem?.label || 'DASHBOARD'}</h1>
-            <span className={`pill-badge ${isAdmin ? 'pill-cyan' : 'pill-amber'}`}>
+            <span className={`pill-badge topbar-role-badge ${isAdmin ? 'pill-cyan' : 'pill-amber'}`}>
               {isAdmin ? 'ADMIN TELEMETRY' : 'STAFF TERMINAL'}
             </span>
           </div>
 
           <div className="topbar-actions">
-            <form className="cmd-search" onSubmit={handleCommandSearchSubmit}>
+            <form
+              className="cmd-search"
+              onSubmit={handleCommandSearchSubmit}
+              onClick={() => setShowPalette(true)}
+            >
               <Search size={15} color="#64748B" />
               <input
                 ref={searchInputRef}
@@ -196,7 +232,6 @@ export default function App() {
                 readOnly
                 placeholder="Search stock, SKUs..."
                 value={globalSearch}
-                onClick={() => setShowPalette(true)}
                 style={{ cursor: 'pointer' }}
               />
               <span className="kbd-badge">⌘K</span>

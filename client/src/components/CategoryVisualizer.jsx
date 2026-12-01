@@ -61,7 +61,13 @@ export default function CategoryVisualizer({ categories = [], isAdmin = false })
           padding: '10px',
         }}
       >
-        <svg viewBox="0 0 480 240" width="100%" height="230" role="img" aria-label="3D Isometric Stock by Category">
+        <svg
+          viewBox="0 0 480 240"
+          width="100%"
+          style={{ height: 'auto', display: 'block', maxHeight: 240 }}
+          role="img"
+          aria-label="3D Isometric Stock by Category"
+        >
           {/* Subtle Isometric Grid Floor */}
           <line x1="90" y1="192" x2="390" y2="192" stroke="rgba(255,255,255,0.06)" strokeDasharray="3 4" />
           <line x1="115" y1="150" x2="365" y2="150" stroke="rgba(255,255,255,0.04)" strokeDasharray="3 4" />

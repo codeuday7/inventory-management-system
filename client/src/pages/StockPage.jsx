@@ -145,7 +145,7 @@ export default function StockPage({ user, addToast, initialOperation = 'in' }) {
         )}
       </div>
 
-      <div className="bento-split" style={{ gridTemplateColumns: 'minmax(0, 6fr) minmax(260px, 4fr)' }}>
+      <div className="stock-split">
         {/* Left: Operation Form */}
         <div className={`glass-card ${cardGlow}`}>
           <div className="card-header">
