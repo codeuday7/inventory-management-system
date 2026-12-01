@@ -31,6 +31,18 @@ Both accounts are available directly on the login screen via the **Quick Demo Ac
 
 ---
 
+## UI Preview
+
+**Admin Telemetry Dashboard** — Real-time KPI strip, realized sales & profit metrics, 3D isometric Stock-by-Category visualizer, and live transaction feed:
+
+![STX Inventory Admin Telemetry Dashboard](./docs/screenshots/admin-dashboard.jpg)
+
+**Products Catalog & Segmented LED Stock Bars** — Live debounced search, multi-filter toolbar, 10-segment LED stock indicators, and role-scoped admin controls:
+
+![STX Inventory Products Catalog](./docs/screenshots/products-catalog.jpg)
+
+---
+
 ## Core Features & Engineering Highlights
 
 - **Spatial Telemetry Obsidian UI:** Custom dark-glass dashboard (`#070B10` matte obsidian + frosted slate cards) with a 3D isometric SVG Stock-by-Category visualizer, 14-day Stock Velocity chart, 10-segment LED stock indicators, `⌘K` / `Ctrl+K` global command palette, and stale-while-revalidate (SWR) client caching keyed by `userId`.
